@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "project": {
+    "title": "Sakura Atelier \u00b7 Inclined Plane Lab",
+    "audience": "Grade 9 CBSE, Grade 10 ICSE and faculty",
+    "outcome": "Predict and measure how effort and travel change when the same load reaches the same height."
+  },
+  "identity": {
+    "direction": "Sakura Atelier mechanics workshop",
+    "composition": "A sunlit apparatus framed by the workshop and a measurement panel beside it",
+    "interaction": "Pin the top height, move the sliding foot, tension the balance and compare matched routes",
+    "signature": "Four case-linked geometries advance through the same normalized progress",
+    "distinction": "Telescoping ramps, matched absolute centre-of-mass datums and a spring balance built around the force\u2013distance comparison"
+  },
+  "model": {
+    "scope": "Fixed incline, parallel pull, ideal wheeled cart or Coulomb sliding friction, and unforced release",
+    "units": "SI metres, seconds, newtons and joules. User-facing angles in degrees. Positive along the ramp is toward the upper datum.",
+    "state": "Geometry and material parameters, frozen trial setup, progress or analytic elapsed time, gauge observation and learner entry",
+    "assumptions": [
+      "g = 9.81 m/s\u00b2",
+      "Ideal wheels have zero rolling resistance and no rotational inertia",
+      "The brake is released before free motion",
+      "The release comparison ends before impact"
+    ],
+    "limitations": [
+      "Constant friction coefficients and rigid geometry",
+      "The steady-pull view models prescribed constant-speed progress",
+      "The analog scale is bounded at 100 N"
+    ],
+    "invariants": [
+      {
+        "id": "I1",
+        "statement": "Same weight and rise give the same ideal input and useful energy",
+        "oracle": "Independent 60 N model with four force and travel pairs",
+        "check_ids": [
+          "C1"
+        ]
+      },
+      {
+        "id": "I2",
+        "statement": "Changing run in Lock Height preserves the physical upper datum",
+        "oracle": "Absolute centre of mass and mesh datum comparisons at different slopes",
+        "check_ids": [
+          "C1",
+          "C11"
+        ]
+      },
+      {
+        "id": "I3",
+        "statement": "There is a static threshold and energy is accounted for before the stop",
+        "oracle": "20\u00b0 equilibrium, 30\u00b0 analytic acceleration and work\u2013energy balance",
+        "check_ids": [
+          "C1"
+        ]
+      }
+    ]
+  },
+  "capabilities": {
+    "graphics3d": true,
+    "offline": true,
+    "persistence": true,
+    "performance_claim": false,
+    "assessment": true
+  },
+  "build": {
+    "directory": "dist",
+    "sha256": "d187be8fd216b8dce3339ca334679a5b23d9775a6e6fc2a0a46b44e9f30d9262"
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "description": "Correct effort, contact, geometry, measurement and energy",
+      "critical": true,
+      "acceptance": "Independent closed-form benchmarks and mesh data",
+      "check_ids": [
+        "C1",
+        "C3",
+        "C11"
+      ]
+    },
+    {
+      "id": "R2",
+      "description": "Experiment, comparison and design workflow",
+      "critical": true,
+      "acceptance": "Prediction, measurement, wrong-attempt recovery, rough design and release",
+      "check_ids": [
+        "C2",
+        "C4"
+      ]
+    },
+    {
+      "id": "R3",
+      "description": "Operable apparatus across input and rendering modes",
+      "critical": true,
+      "acceptance": "3D and SVG action paths, keyboard and emulated touch",
+      "check_ids": [
+        "C3",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "R4",
+      "description": "Reproducible package and notebook",
+      "critical": true,
+      "acceptance": "Build works at a Pages-style subpath after offline preparation, with records intact",
+      "check_ids": [
+        "C7",
+        "C8",
+        "C9"
+      ]
+    },
+    {
+      "id": "R5",
+      "description": "Frame times on a physical school laptop",
+      "critical": false,
+      "acceptance": "Sustained target-device interaction at classroom resolution",
+      "check_ids": [
+        "C10"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "C1",
+      "kind": "science",
+      "status": "passed",
+      "artifact": "evidence/physics-checks.txt",
+      "method": "Independent closed-form cases asserted with npm test",
+      "environment": "Node 24.22.3",
+      "sha256": "dcd9b1f658d66f56211fe044cae9706ebcee6e036a1a4cf6743f0bd74bc9bcd8",
+      "build_sha256": "d187be8fd216b8dce3339ca334679a5b23d9775a6e6fc2a0a46b44e9f30d9262"
+    },
+    {
+      "id": "C2",
+      "kind": "workflow",
+      "status": "passed",
+      "artifact": "evidence/browser-checks.json",
+      "method": "Held setup prediction, instrument pull, linked comparison and two release angles",
+      "environment": "Chromium 158.0.8127.0, desktop",
+      "sha256": "9720399e2241dca0ace826494a24ff336b6e788bcfeb2457b750f4676765d401",
+      "build_sha256": "d187be8fd216b8dce3339ca334679a5b23d9775a6e6fc2a0a46b44e9f30d9262"
+    },
+    {
+      "id": "C3",
+      "kind": "graphics",
+      "status": "passed",
+      "artifact": "evidence/browser-checks.json",
+      "method": "GPU API scene rendered and WebGL transform data checked around the foot, hitch and wheels",
+      "environment": "Chromium 158.0.8127.0 with SwiftShader software rendering",
+      "sha256": "9720399e2241dca0ace826494a24ff336b6e788bcfeb2457b750f4676765d401",
+      "build_sha256": "d187be8fd216b8dce3339ca334679a5b23d9775a6e6fc2a0a46b44e9f30d9262"
+    },
+    {
+      "id": "C4",
+      "kind": "assessment",
+      "status": "passed",
+      "artifact": "evidence/fallback-checks.json",
+      "method": "Incorrect prediction and live revised measurement, with deliberate reveal checked in the linked comparison",
+      "environment": "Chromium 158.0.8127.0 with WebGL disabled",
+      "sha256": "6f8bc26937bced728608544d406bc6e20b8ed7bc45c01fd9506fdd9f36faa295",
+      "build_sha256": "d187be8fd216b8dce3339ca334679a5b23d9775a6e6fc2a0a46b44e9f30d9262"
+    },
+    {
+      "id": "C5",
+      "kind": "accessibility",
+      "status": "passed",
+      "artifact": "evidence/fallback-checks.json",
+      "method": "Keyboard route completed with invalid-value and failed save recovery, plus mobile touch in browser checks",
+      "environment": "Chromium 158.0.8127.0",
+      "sha256": "6f8bc26937bced728608544d406bc6e20b8ed7bc45c01fd9506fdd9f36faa295",
+      "build_sha256": "d187be8fd216b8dce3339ca334679a5b23d9775a6e6fc2a0a46b44e9f30d9262"
+    },
+    {
+      "id": "C6",
+      "kind": "visual",
+      "status": "passed",
+      "artifact": "evidence/06-mobile.png",
+      "method": "Reviewed desktop, opening, transform, exact forces, comparison and 390 px screenshots",
+      "environment": "Chromium 158.0.8127.0, desktop and touch emulation",
+      "sha256": "4712384a0a94f52e1e5bb312293eeb7a3aefbd25e14642f08c781d47641f3478",
+      "build_sha256": "d187be8fd216b8dce3339ca334679a5b23d9775a6e6fc2a0a46b44e9f30d9262"
+    },
+    {
+      "id": "C7",
+      "kind": "offline",
+      "status": "passed",
+      "artifact": "evidence/browser-checks.json",
+      "method": "After setup, opened all four sections offline and reopened the profile with server shutdown",
+      "environment": "Chromium 158.0.8127.0 with Service Worker and Cache Storage",
+      "sha256": "9720399e2241dca0ace826494a24ff336b6e788bcfeb2457b750f4676765d401",
+      "build_sha256": "d187be8fd216b8dce3339ca334679a5b23d9775a6e6fc2a0a46b44e9f30d9262"
+    },
+    {
+      "id": "C8",
+      "kind": "persistence",
+      "status": "passed",
+      "artifact": "evidence/browser-checks.json",
+      "method": "Saved and restored both records after offline browser restart, with quota failure in fallback log",
+      "environment": "Chromium 158.0.8127.0",
+      "sha256": "9720399e2241dca0ace826494a24ff336b6e788bcfeb2457b750f4676765d401",
+      "build_sha256": "d187be8fd216b8dce3339ca334679a5b23d9775a6e6fc2a0a46b44e9f30d9262"
+    },
+    {
+      "id": "C9",
+      "kind": "deployment",
+      "status": "passed",
+      "artifact": "evidence/static-preflight.json",
+      "method": "Static preflight and actual production browser workflow at exact Pages-style path",
+      "environment": "Linux localhost at /Inclined-Plane-Lab/",
+      "sha256": "794e2cf13cf993b71f1493d132a56f1213957bf24738a0ec6f9305be848e2c26",
+      "build_sha256": "d187be8fd216b8dce3339ca334679a5b23d9775a6e6fc2a0a46b44e9f30d9262"
+    },
+    {
+      "id": "C10",
+      "kind": "performance",
+      "status": "not_tested",
+      "reason": "Physical school laptop unavailable in the test session."
+    },
+    {
+      "id": "C11",
+      "kind": "geometry",
+      "status": "passed",
+      "artifact": "evidence/browser-checks.json",
+      "method": "Compared actual WebGL upper datum and load-centre transforms and measured wheel rotation and grip attachment",
+      "environment": "Chromium 158.0.8127.0 with SwiftShader software rendering",
+      "sha256": "9720399e2241dca0ace826494a24ff336b6e788bcfeb2457b750f4676765d401",
+      "build_sha256": "d187be8fd216b8dce3339ca334679a5b23d9775a6e6fc2a0a46b44e9f30d9262"
+    }
+  ]
+}
